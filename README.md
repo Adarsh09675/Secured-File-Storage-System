@@ -1,73 +1,98 @@
-### Getting Started with FileStorageFire
+# 🛡️ SecureDrive: Secured File Storage System
 
-Welcome to **FileStorageFire**! This project utilizes **Create React App** to provide a seamless experience for building a cloud-based file storage service. Follow the steps below to set up and run the application locally:
+![SecureDrive Banner](secured_file_storage_banner_1777034993830.png)
 
-#### Prerequisites
+SecureDrive is a professional-grade, cloud-based file storage solution built with **React** and **Firebase**. It prioritizes security by implementing **client-side AES-256 encryption**, ensuring that your files are encrypted *before* they ever leave your device.
 
-Before you begin, ensure you have the following installed on your machine:
+## 🚀 Key Features
 
-- **Node.js** (v12 or later)
-- **npm** (Node package manager, which comes with Node.js)
+- **🔐 End-to-End Security**: Files are encrypted using AES-256 encryption before being uploaded to the cloud.
+- **☁️ Firebase Integration**: Seamless file storage and management using Firebase Storage.
+- **🔑 Unique Encryption Keys**: A unique AES key is generated for every file upload.
+- **📱 Responsive UI**: A modern, sleek dashboard designed for all devices.
+- **🛡️ Secure Authentication**: Protected access with user authentication.
+- **⚡ Real-time Updates**: Instant feedback on upload progress and file availability.
 
-#### Installation
+## 🛠️ Tech Stack
 
-1. **Clone the Repository**:
-   Begin by cloning the repository to your local machine. Open your terminal and run:
-   ```bash
-   git clone https://github.com/Dushyantsharmma/Secured-File-Storage-By-Hybrid-Cloud-.git
-   ```
+- **Frontend**: [React.js](https://reactjs.org/)
+- **Backend/Storage**: [Firebase Storage](https://firebase.google.com/products/storage)
+- **Encryption**: [CryptoJS](https://cryptojs.gitbook.io/docs/)
+- **Styling**: Vanilla CSS3 with Modern Flexbox/Grid
+- **Icons**: FontAwesome / Material Icons
 
-2. **Navigate to the Project Directory**:
-   Change your working directory to the cloned repository:
-   ```bash
-   cd FileStorageFire
-   ```
+## ⚙️ Installation & Setup
 
-3. **Install Dependencies**:
-   Install the required dependencies using npm:
-   ```bash
-   npm install
-   ```
+Follow these steps to get your local development environment running:
 
-#### Running the Application
-
-- **Start the Development Server**:
-  Launch the app in development mode with:
-  ```bash
-  npm start
-  ```
-  This will open your default web browser and navigate to `http://localhost:3000`, where you can view the application in action.
-
-- **Hot Reloading**:
-  The app supports hot reloading, meaning any changes you make to the code will automatically refresh in the browser. This makes it easy to iterate on your design and functionality.
-
-#### Building for Production
-
-When you're ready to deploy your application, create a production build by running:
+### 1. Clone the Repository
 ```bash
-npm run build
+git clone https://github.com/Adarsh09675/Secured-File-Storage-System.git
+cd Secured-File-Storage-System
 ```
-This command will bundle your application and optimize it for performance, generating static files in the `build` directory.
 
-#### Testing Your Application
-
-To run tests, use the following command:
+### 2. Install Dependencies
 ```bash
-npm test
+npm install
 ```
-This will launch the test runner in interactive mode, allowing you to monitor test results and ensure your application functions correctly.
 
-#### Customization and Ejecting
+### 3. Configure Firebase
+The project comes pre-configured with a Firebase instance. To use your own:
+1. Create a project on the [Firebase Console](https://console.firebase.google.com/).
+2. Enable **Storage**.
+3. Copy your configuration and update it in `src/firebase.js`.
 
-If you wish to customize your project further, you can eject it at any time using:
+### 4. Run the Application
 ```bash
-npm run eject
+npm start
 ```
-**Note**: This action is irreversible. Ejecting will expose the configuration files, giving you full control over the setup.
+The application will be available at `http://localhost:3000`.
 
-#### Learn More
+## 📖 Usage Guide
 
-For more detailed guidance, check out the official documentation:
+1. **Login**: Use the default credentials:
+   - **Username**: `aryaman`
+   - **Password**: `123`
+2. **Upload**: Select a file from your computer and click **"Upload Securely"**.
+3. **Encryption**: The system will automatically generate a random AES key, encrypt the file content, and store it in Firebase.
+4. **Access**: View your securely stored files in the dashboard grid.
 
-- [Create React App Documentation](https://create-react-app.dev/docs/getting-started/)
-- [React Documentation](https://reactjs.org/docs/getting-started.html)
+## 🔒 Security Overview (AES-256)
+
+SecureDrive uses a "Security-First" approach:
+- **Client-Side Encryption**: Unlike standard cloud storage, SecureDrive encrypts files on the user's browser.
+- **Data Privacy**: Since the file is encrypted before upload, even the storage provider (Firebase) cannot read the content without the AES key.
+- **AES-256**: Uses the Advanced Encryption Standard, trusted by governments and security experts worldwide.
+
+## 📂 Project Structure
+
+```text
+Secured-File-Storage-System/
+├── public/             # Static assets
+├── src/
+│   ├── components/     # React components (FileUpload, LoginForm, etc.)
+│   ├── utils/          # Logic for AES Encryption (crypto.js)
+│   ├── firebase.js     # Firebase configuration
+│   ├── App.js          # Main application entry
+│   └── index.js        # React DOM rendering
+├── package.json        # Project dependencies
+└── README.md           # Project documentation
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+<p align="center">Made with ❤️ by Adarsh</p>

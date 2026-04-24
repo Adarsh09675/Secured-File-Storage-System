@@ -1,117 +1,78 @@
-// import "./App.css";
-// import { useState, useEffect } from "react";
-// import {
-//   ref,
-//   uploadBytes,
-//   getDownloadURL,
-//   listAll,
-//   list,
-// } from "firebase/storage";
-// import { storage } from "./firebase";
-// import { v4 } from "uuid";
-
-// function App() {
-//   const [imageUpload, setImageUpload] = useState(null);
-//   const [imageUrls, setImageUrls] = useState([]);
-
-//   const imagesListRef = ref(storage, "images/");
-//   const uploadFile = () => {
-//     if (imageUpload == null) return;
-//     const imageRef = ref(storage, `images/${imageUpload.name + v4()}`);
-//     uploadBytes(imageRef, imageUpload).then((snapshot) => {
-//       getDownloadURL(snapshot.ref).then((url) => {
-//         setImageUrls((prev) => [...prev, url]);
-//       });
-//     });
-//   };
-
-//   useEffect(() => {
-//     listAll(imagesListRef).then((response) => {
-//       response.items.forEach((item) => {
-//         getDownloadURL(item).then((url) => {
-//           setImageUrls((prev) => [...prev, url]);
-//         });
-//       });
-//     });
-//   }, []);
-
-//   return (
-//     <div className="App">
-//       <input
-//         type="file"
-//         onChange={(event) => {
-//           setImageUpload(event.target.files[0]);
-//         }}
-//       />
-//       <button onClick={uploadFile}> Upload Image</button>
-//       {imageUrls.map((url) => {
-//         return <img src={url} />;
-//       })}
-//     </div>
-//   );
-// }
-
-// export default App;
-
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import LoginForm from './components/LoginForm';
+import FileUpload from './components/FileUpload';
+import FileCard from './components/FileCard';
+import { auth } from './firebase';
+import { signInAnonymously } from 'firebase/auth';
 import './App.css';
-import { ref, uploadBytes, getDownloadURL, listAll } from 'firebase/storage';
-import { storage } from './firebase';
-import { v4 } from 'uuid';
-import LoginForm from './LoginForm';
-import './LoginForm.css';
 
 function App() {
-  const [imageUpload, setImageUpload] = useState(null);
-  const [imageUrls, setImageUrls] = useState([]);
   const [loggedIn, setLoggedIn] = useState(false);
+  const [files, setFiles] = useState([]);
+  const [user, setUser] = useState(null);
 
-  const imagesListRef = ref(storage, 'images/');
-
-  const uploadFile = () => {
-    if (imageUpload == null) return;
-    const imageRef = ref(storage, `images/${imageUpload.name + v4()}`);
-    uploadBytes(imageRef, imageUpload).then((snapshot) => {
-      getDownloadURL(snapshot.ref).then((url) => {
-        setImageUrls((prev) => [...prev, url]);
-      });
-    });
+  const handleLoginSubmit = async ({ username, password }) => {
+    // Updated credentials to "Adarsh"
+    if (username.toLowerCase() === 'adarsh' && password === '123') {
+      try {
+        await signInAnonymously(auth);
+        setLoggedIn(true);
+        setUser('Adarsh');
+      } catch (error) {
+        console.error("Firebase Auth failed:", error);
+        alert("Security initialization failed. Please check your Firebase settings.");
+      }
+    } else {
+      alert('Invalid credentials. Hint: use adarsh / 123');
+    }
   };
 
-  useEffect(() => {
-    listAll(imagesListRef).then((response) => {
-      response.items.forEach((item) => {
-        getDownloadURL(item).then((url) => {
-          setImageUrls((prev) => [...prev, url]);
-        });
-      });
-    });
-  }, []);
+  const handleFileUploaded = (fileData) => {
+    setFiles((prev) => [...prev, fileData]);
+  };
 
-  const handleLoginSubmit = ({ username, password }) => {
-    // Simulating authentication logic
-    if (username === 'aryaman' && password === '123') {
-      setLoggedIn(true);
-      alert('Login successful!');
-    } else {
-      alert('Invalid username or password. Please try again.');
-    }
+  const handleLogout = () => {
+    setLoggedIn(false);
+    setUser(null);
   };
 
   return (
     <div className="App">
       {loggedIn ? (
-        <div>
-          <input
-            type="file"
-            onChange={(event) => {
-              setImageUpload(event.target.files[0]);
-            }}
-          />
-          <button onClick={uploadFile}> Upload Image</button>
-          {imageUrls.map((url, index) => {
-            return <img key={index} src={url} alt={`Image ${index}`} />;
-          })}
+        <div className="dashboard-container">
+          <header className="dashboard-header">
+            <div className="logo">
+              🛡️ <span>SecureDrive</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+              <span style={{ color: 'var(--text-muted)' }}>Welcome, <strong>{user}</strong></span>
+              <button onClick={handleLogout} style={{ background: 'transparent', border: '1px solid var(--border-color)', padding: '8px 16px' }}>
+                Logout
+              </button>
+            </div>
+          </header>
+
+          <main>
+            <section className="upload-section">
+              <FileUpload onFileUploaded={handleFileUploaded} />
+            </section>
+
+            <section className="files-section">
+              <h2 style={{ marginBottom: '20px', marginTop: '40px' }}>Your Secure Files</h2>
+              {files.length === 0 ? (
+                <div className="glass-card" style={{ textAlign: 'center', padding: '60px', color: 'var(--text-muted)' }}>
+                  <div style={{ fontSize: '3rem', marginBottom: '10px' }}>📁</div>
+                  <p>No files uploaded yet. Secure your first file above!</p>
+                </div>
+              ) : (
+                <div className="file-grid">
+                  {files.map((file, i) => (
+                    <FileCard key={i} file={file} />
+                  ))}
+                </div>
+              )}
+            </section>
+          </main>
         </div>
       ) : (
         <LoginForm onSubmit={handleLoginSubmit} />
